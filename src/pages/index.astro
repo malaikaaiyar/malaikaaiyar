@@ -83,7 +83,7 @@ const isExternal = (href: string) => /^https?:/.test(href);
             </td>
             <td data-label={r.notes.length || r.here ? 'notes' : undefined} class="c-notes">
               {r.here && <p>you are here.</p>}
-              {r.notes.map((n) => <div class="note"><p><i>{n.date}</i></p><Fragment set:html={n.html} /></div>)}
+              {r.notes.map((n) => <div class="note"><Fragment set:html={n.html} /></div>)}
             </td>
           </tr>
         ))}

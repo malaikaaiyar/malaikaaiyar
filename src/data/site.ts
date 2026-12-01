@@ -24,7 +24,7 @@ export const making: Photo[] = [
   { month: '2025-04', src: '/thumbs/_DSC0902.webp', alt: 'A crowded room at an Ensemble event', caption: 'ensemble', href: 'https://ensemble.rodeo' },
 ];
 
-// The "notes" column: the old /now page, word for word. `date` is shown before the text.
+// The "notes" column: the old /now page, word for word. `date` is kept for reference, not shown.
 export const notes: { month: string; date: string; html: string }[] = [
   { month: '2026-09', date: '07.09.2026', html: `
     <p>wow it's been a long time since i've done one of these, because life has been moving so fast! i graduated, moved to a new city, started a new job, and i'm figuring it all out again. ${thumb('/thumbs/apartment-view.webp', 'Sunset over rooftops from the Lower Haight apartment')}</p>
