@@ -1,16 +1,13 @@
 ---
 // The frame every page sits in: top bar, optional ticker, bottom bar.
 import '../styles.css';
-import { listening, SUBSTACK, EMAIL } from '../data/site';
+import { listening, SUBSTACK, EMAIL, here } from '../data/site';
 
 interface Props { title?: string; ticker?: { n: number; title: string; href: string; substack: boolean }[] }
 const { title, ticker = [] } = Astro.props;
 const pageTitle = title ? `${title} | Malaika Aiyar` : 'Malaika Aiyar';
-const built = new Date().toLocaleString('en-GB', {
-  timeZone: 'America/Los_Angeles', day: '2-digit', month: '2-digit', year: '2-digit', hour: '2-digit', minute: '2-digit',
-}).replace(/\//g, '.');
 const path = Astro.url.pathname;
-const nav = [['index', '/'], ['about', '/about'], ['now', '/now'], ['gallery', '/posts/gallery']];
+const nav = [['index', '/'], ['about', '/about']];
 ---
 <html lang="en">
   <head>
@@ -52,7 +49,12 @@ const nav = [['index', '/'], ['about', '/about'], ['now', '/now'], ['gallery', '
 
     <footer class="bottom">
       <span>♪ listening → <a href={listening.href}>{listening.label}</a></span>
-      <span class="push">last rebuilt {built}</span>
+      <span class="push">{here.city} <span id="clock" data-tz={here.timeZone}></span></span>
+      <script>
+        const el = document.getElementById('clock');
+        const tick = () => { el.textContent = new Date().toLocaleTimeString('en-GB', { timeZone: el.dataset.tz, hour12: false }); };
+        tick(); setInterval(tick, 1000);
+      </script>
     </footer>
   </body>
 </html>

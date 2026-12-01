@@ -19,7 +19,11 @@ body {
   font-family: var(--font);
   font-size: 16px;
   line-height: 1.4;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
+main { flex: 1; }
 h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; font-size: 16px; font-weight: normal; }
 a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
 a:hover { background: var(--ink); color: var(--paper); }
@@ -34,6 +38,8 @@ pre { white-space: pre-wrap; border-left: var(--line); padding-left: 10px; }
 .bar { border-bottom: var(--line); }
 .bar a[aria-current='page'] { background: var(--mark); }
 .bar .name { text-decoration: none; }
+.bar .name:hover { background: none; }
+.bar .name:hover mark { background: var(--ink); color: var(--paper); }
 .push { margin-left: auto; }
 .bottom { position: sticky; bottom: 0; background: var(--ink); color: var(--paper); }
 .bottom a { color: var(--paper); }
@@ -48,8 +54,8 @@ pre { white-space: pre-wrap; border-left: var(--line); padding-left: 10px; }
 @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
 
 /* inline images: one line tall, grow on hover */
-.i { height: 1em; vertical-align: -1px; position: relative; transition: transform .15s; }
-.i:hover { transform: scale(8); transform-origin: left center; z-index: 9; }
+.i { height: 1em; vertical-align: -1px; position: relative; }
+.i:hover { transform: scale(12); transform-origin: left center; z-index: 9; box-shadow: 0 0 0 .05px var(--ink); }
 
 /* ---- homepage ---- */
 .intro { display: flex; flex-wrap: wrap; border-bottom: var(--line); }
@@ -74,6 +80,7 @@ pre { white-space: pre-wrap; border-left: var(--line); padding-left: 10px; }
 .photos figure { display: flex; flex-direction: column; }
 .photos img { height: 150px; width: auto; display: block; }
 .photos a:hover { background: none; }
+.photos .link-only { align-self: flex-end; }
 
 .rule { padding: 10px; border-bottom: var(--line); }
 .elsewhere { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); border-bottom: var(--line); }
@@ -114,23 +121,29 @@ pre { white-space: pre-wrap; border-left: var(--line); padding-left: 10px; }
 .page blockquote { border-left: var(--line); padding-left: 10px; font-style: italic; }
 .page img { display: block; }
 
-/* posts */
-.title { font-size: 16px; font-weight: normal; }
-.title::before { content: '('; } .title::after { content: ')'; }
-.post-header { display: flex; flex-wrap: wrap; gap: 4px 18px; border-bottom: var(--line); padding-bottom: 8px; }
+/* posts: text on the left, pictures in a column on the right,
+   each one beside the paragraph that follows it (like Folly) */
+.page .title { font-size: 34px; line-height: 1.1; font-style: normal; }
+.post-header { border-bottom: var(--line); padding-bottom: 8px; }
+.post-header p { display: inline; }
 .post-header .description { font-style: italic; }
-.post-header .date { margin-left: auto; }
-.gallery-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; padding: 10px; }
-.gallery-container .gallery-img { width: 100%; height: 260px; object-fit: cover; }
-.page .gallery-img { max-height: 420px; width: auto; margin: 8px 0; }
-
-/* now */
-.now-flex-row { display: flex; flex-wrap: wrap; gap: 16px; border-bottom: var(--line); padding: 12px 0; }
-.now-text-col { flex: 2 1 320px; }
-.now-text-col > * + *, .now-details > * + * { margin-top: 8px; }
-.now-img-col { flex: 1 1 200px; display: flex; flex-direction: column; gap: 8px; }
-.now-img { width: 100%; }
-.now-date { font-style: italic; }
+.post-header .description:not(:empty)::after { content: ' · '; font-style: normal; }
+.page .gallery-img { margin: 8px 0; }
+@media (min-width: 1000px) {
+  .page.post { max-width: 1120px; }
+  .page.post > * { max-width: 660px; }
+  .page.post > img,
+  .page.post > :is(div, figure, p):has(> img:only-child),
+  .page.post > div:has(> img + p) {
+    float: right; clear: right;
+    width: 380px !important; max-width: 380px; margin: 4px 0 16px 24px !important;
+  }
+  .page.post > :is(div, figure, p):has(> img) img { width: 100% !important; margin: 0 !important; }
+  .page.post > :is(div, figure):has(> img) p { text-align: left !important; font-size: 16px; }
+}
+@media (max-width: 999px) {
+  .page.post img { width: 100% !important; max-width: 100%; height: auto; }
+}
 
 /* index + tags */
 .post-year-header { font-style: italic; border-bottom: var(--line); padding: 16px 0 4px; }

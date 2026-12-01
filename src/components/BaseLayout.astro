@@ -1,13 +1,14 @@
 ---
 // Kept for the existing pages (posts, now, index, tags, work).
-// `container: false` posts (like the gallery) get the full width.
+// `container: false` posts get the full width; `post` puts images in a right-hand column.
 import Ledger from '../layouts/Ledger.astro';
 
 const container = Astro.props.container ?? true;
 const title = Astro.props.title;
+const post = Astro.props.post ?? false;
 ---
 <Ledger title={title}>
-  <div class:list={['page', { wide: !container }]}>
+  <div class:list={['page', { wide: !container, post }]}>
     <slot />
   </div>
 </Ledger>

@@ -19,9 +19,11 @@ const ddmmyyyy = (s: string) => {
 const monthOf = (d: Date) => d.toISOString().slice(0, 7);
 
 const decode = (s: string) =>
-  s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
-    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"').replace(/&#39;|&#x27;/g, "'").trim();
+  s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"').replace(/&apos;/g, "'")
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+    .trim();
 const tag = (item: string, name: string) =>
   decode(item.match(new RegExp(`<${name}>([\\s\\S]*?)</${name}>`))?.[1] ?? '');
 
@@ -36,9 +38,9 @@ async function substackPosts() {
       title: tag(item, 'title'),
       href: tag(item, 'link'),
       date: new Date(tag(item, 'pubDate')),
-      tags: ['essay'],
+      tags: [] as string[],
       substack: true,
-      description: tag(item, 'description'),
+      description: '', // the feed's subtitle; left off on purpose
     }));
   } catch (e) {
     console.warn(`[entries] substack feed skipped: ${e}`);

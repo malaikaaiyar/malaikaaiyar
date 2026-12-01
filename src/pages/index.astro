@@ -1,7 +1,8 @@
 ---
 import Ledger from '../layouts/Ledger.astro';
 import { getEntries, monthsBetween, monthLabel, nowMonth } from '../lib/entries';
-import { making, notes, elsewhere, friends, glossary } from '../data/site';
+import { making, notes, friends, glossary, nowBanner, ARENA_CHANNEL } from '../data/site';
+import { getArena } from '../lib/arena';
 
 const entries = await getEntries();
 const current = nowMonth();
@@ -35,7 +36,7 @@ for (const m of monthsBetween(current, earliest)) {
 }
 flush();
 
-const latestNote = [...notes].sort((a, b) => b.month.localeCompare(a.month))[0];
+const arena = await getArena(ARENA_CHANNEL);
 const ticker = entries.slice(0, 3);
 const isExternal = (href: string) => /^https?:/.test(href);
 ---
@@ -48,9 +49,7 @@ const isExternal = (href: string) => /^https?:/.test(href);
       I love printmaking <img class="i" src="/thumbs/lino1.webp" alt="A linocut of a garden" /> and <a href="/posts/pottery">pottery</a> <img class="i" src="/thumbs/final1.webp" alt="Two glazed bowls" />, hosting, and spiritual jazz.
       San Francisco, after eight years in England. <a href="/about">more →</a>
     </p>
-    {latestNote && (
-      <p class="now"><i>now, {monthLabel(latestNote.month)} —</i> {latestNote.text} <a href="/now">→</a></p>
-    )}
+    <p class="now"><i>now —</i> <Fragment set:html={nowBanner} /></p>
   </section>
 
   <div class="table-wrap">
@@ -78,10 +77,14 @@ const isExternal = (href: string) => /^https?:/.test(href);
               {r.photos.length > 0 && (
                 <div class="photos">
                   {r.photos.map((p) => (
-                    <figure>
-                      {p.href ? <a href={p.href}><img src={p.src} alt={p.alt} loading="lazy" /></a> : <img src={p.src} alt={p.alt} loading="lazy" />}
-                      <figcaption><i>{p.caption}</i></figcaption>
-                    </figure>
+                    p.src ? (
+                      <figure>
+                        {p.href ? <a href={p.href}><img src={p.src} alt={p.alt ?? ''} loading="lazy" /></a> : <img src={p.src} alt={p.alt ?? ''} loading="lazy" />}
+                        <figcaption><i>{p.caption}</i></figcaption>
+                      </figure>
+                    ) : (
+                      <p class="link-only">{p.href ? <a href={p.href}>{p.caption}</a> : p.caption}</p>
+                    )
                   ))}
                 </div>
               )}
@@ -96,15 +99,19 @@ const isExternal = (href: string) => /^https?:/.test(href);
     </table>
   </div>
 
-  <h2 class="rule"><i>elsewhere —</i> things worth leaving this page for.</h2>
-  <div class="elsewhere">
-    {elsewhere.map((x) => (
-      <a href={x.href} class:list={['card', { 'no-img': !x.img }]}>
-        {x.img && <img src={x.img} alt={x.alt ?? ''} loading="lazy" />}
-        <span><u>{x.title}</u> → {x.note}</span>
-      </a>
-    ))}
-  </div>
+  {arena.length > 0 && (
+    <>
+      <h2 class="rule"><i>elsewhere —</i> from <a href={`https://www.are.na/channel/${ARENA_CHANNEL}`}>are.na</a></h2>
+      <div class="elsewhere">
+        {arena.map((b) => (
+          <a href={b.href} class:list={['card', { 'no-img': !b.img }]}>
+            {b.img && <img src={b.img} alt={b.title} loading="lazy" />}
+            <span>{b.title}</span>
+          </a>
+        ))}
+      </div>
+    </>
+  )}
 
   <p class="rule"><i>neighbours —</i> {friends.map((f, i) => <>{i > 0 && ' · '}<a href={f.href}>{f.name}</a></>)}</p>
 
