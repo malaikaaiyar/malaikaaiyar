@@ -1,41 +1,11 @@
 ---
 import Ledger from '../layouts/Ledger.astro';
-import { getEntries, monthsBetween, monthLabel, nowMonth } from '../lib/entries';
+import { getEntries } from '../lib/entries';
+import LedgerTable from '../components/LedgerTable.astro';
 import { thumb, making, notes, friends, glossary, nowBanner, ARENA_CHANNEL, ARENA_URL } from '../data/site';
 import { getArena } from '../lib/arena';
 
 const entries = await getEntries();
-const current = nowMonth();
-const allMonths = [...entries.map((e) => e.month), ...making.map((p) => p.month), ...notes.map((n) => n.month)];
-const earliest = allMonths.sort()[0] ?? current;
-
-type Row =
-  | { kind: 'month'; month: string; label: string; writing: typeof entries; photos: typeof making; notes: typeof notes; here: boolean }
-  | { kind: 'quiet'; label: string };
-
-// One row per month that has something in it; runs of empty months fold into one "quiet." row.
-const rows: Row[] = [];
-let gap: string[] = [];
-const flush = () => {
-  if (!gap.length) return;
-  const label = gap.length === 1 ? monthLabel(gap[0])
-    : gap[0].slice(0, 4) === gap.at(-1)!.slice(0, 4)
-      ? `${monthLabel(gap.at(-1)!).split(' ')[0]}–${monthLabel(gap[0])}`
-      : `${monthLabel(gap.at(-1)!)} – ${monthLabel(gap[0])}`;
-  rows.push({ kind: 'quiet', label });
-  gap = [];
-};
-for (const m of monthsBetween(current, earliest)) {
-  const writing = entries.filter((e) => e.month === m);
-  const photos = making.filter((p) => p.month === m);
-  const ns = notes.filter((n) => n.month === m);
-  const here = m === current;
-  if (!here && !writing.length && !photos.length && !ns.length) { gap.push(m); continue; }
-  flush();
-  rows.push({ kind: 'month', month: m, label: monthLabel(m), writing, photos, notes: ns, here });
-}
-flush();
-
 const arena = await getArena(ARENA_CHANNEL);
 const ticker = entries.slice(0, 3);
 const isExternal = (href: string) => /^https?:/.test(href);
@@ -52,44 +22,7 @@ const isExternal = (href: string) => /^https?:/.test(href);
     <p class="now"><i>now —</i> <Fragment set:html={nowBanner} /></p>
   </section>
 
-  <div class="table-wrap">
-    <table class="ledger">
-      <thead>
-        <tr><th class="c-when"><i>when</i></th><th><i>writing</i></th><th class="c-making"><i>making</i></th><th class="c-notes"><i>notes</i></th></tr>
-      </thead>
-      <tbody>
-        {rows.map((r) => r.kind === 'quiet' ? (
-          <tr class="quiet"><td class="c-when">{r.label}</td><td colspan="3"><i>quiet.</i></td></tr>
-        ) : (
-          <tr class={r.here ? 'here' : undefined} id={r.month}>
-            <td class="c-when">{r.label}</td>
-            <td data-label={r.writing.length ? 'writing' : undefined}>
-              {r.writing.map((e) => (
-                <p>
-                  ({e.n}) <a href={e.href}>{e.title}</a>{' '}
-                  {e.tags.map((t) => <><span class="tag">[{t}]</span>{' '}</>)}
-                  {e.substack && <span class="tag">[substack ↗]</span>}
-                  {e.description && <i class="desc"> — {e.description}</i>}
-                </p>
-              ))}
-            </td>
-            <td data-label={r.photos.length ? 'making' : undefined} class="c-making">
-              {r.photos.map((p) => (
-                <p>
-                  {p.src && <><Fragment set:html={thumb(p.src, p.alt)} />{' '}</>}
-                  {p.href ? <a href={p.href}>{p.caption}</a> : <i>{p.caption}</i>}
-                </p>
-              ))}
-            </td>
-            <td data-label={r.notes.length || r.here ? 'notes' : undefined} class="c-notes">
-              {r.here && <p>you are here.</p>}
-              {r.notes.map((n) => <div class="note"><Fragment set:html={n.html} /></div>)}
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  </div>
+  <LedgerTable limit={6} />
 
   {arena.length > 0 && (
     <>

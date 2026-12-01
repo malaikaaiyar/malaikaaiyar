@@ -28,17 +28,14 @@ export const making: Photo[] = [
 export const notes: { month: string; date: string; html: string }[] = [
   { month: '2026-09', date: '07.09.2026', html: `
     <p>wow it's been a long time since i've done one of these, because life has been moving so fast! i graduated, moved to a new city, started a new job, and i'm figuring it all out again. ${thumb('/thumbs/apartment-view.webp', 'Sunset over rooftops from the Lower Haight apartment')}</p>
-    <p>in the bay area, i've loved having so many of my people at arms reach, exploring the printmaking scene, setting up a new apartment in lower haight with three friends (look at that view!), and all the things that you should do while listening to <a href="https://www.nts.live/shows/harriet-brown/episodes/harriet-brown-15th-may-2026">this</a>.</p>
-    <blockquote>Downtempo and R&amp;B for walking high in the golden hour sun, studying the city from a distance, and lightly reflecting on the evolution of all your various connections.</blockquote>` },
+    <p>in the bay area, i've loved having so many of my people at arms reach, exploring the printmaking scene, setting up a new apartment in lower haight with three friends (look at that view!), and all the things that you should do while listening to <a href="https://www.nts.live/shows/harriet-brown/episodes/harriet-brown-15th-may-2026">this</a>.</p>` },
   { month: '2026-01', date: '04.01.2026', html: `
     <p>happy new year!</p>
     <p>the murmuration of starlings in Rome was one of the most memorable natural phenomena i've gotten to witness. ${thumb('/thumbs/dec.webp', 'A murmuration of starlings against a blue sky')}</p>
-    <p>the birds focus on matching only a few of their neighbours, and end up forming these beautiful, scintillating, abstract shapes in the sky, without even knowing it.</p>
-    <p>also i left all my work behind for the first time in a long time. and the food was realllyyyyy good!</p>
-    <p>relevant to this site: i'm trying to write a post a week this year. if i'm silent for more than 2 weeks, yell at me!!</p>` },
+    <p>the birds focus on matching only a few of their neighbours, and end up forming these beautiful, scintillating, abstract shapes in the sky, without even knowing it.</p>` },
   { month: '2025-11', date: '03.11.2025', html: `
     <p>back to cold, autumnal, academic Oxford: it's beautiful here :^) ${thumb('/thumbs/nov-view.webp', 'An Oxford college lawn at golden hour')}</p>
-    <p>my favourite course right now is <a href="https://www.cs.ox.ac.uk/teaching/courses/2024-2025/co/">combinatorial optimisation</a>. i'm also doing a research project on models for hypothesis generation for genetic perturbation studies: post on this coming soon!</p>
+    <p>my favourite course right now is <a href="https://www.cs.ox.ac.uk/teaching/courses/2024-2025/co/">combinatorial optimisation</a>. i'm also doing a research project on models for hypothesis generation for genetic perturbation studies.</p>
     <p>focusing on writing (on here!) and making things (as opposed to running events and stuff. main hobbies are gym and lino as usual, but i'm also getting back into acoustic guitar, running, cooking more creatively.</p>` },
   { month: '2025-07', date: '21.07.2025', html: `
     <p>building <a href="https://granola.ai/">granola</a>, taking pottery classes, learning design, building up this site.</p>
