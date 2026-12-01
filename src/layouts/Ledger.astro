@@ -55,6 +55,16 @@ const nav = [['index', '/idx'], ['about', '/about']];
         const tick = () => { el.textContent = new Date().toLocaleTimeString('en-GB', { timeZone: el.dataset.tz, hour12: false }); };
         tick(); setInterval(tick, 1000);
       </script>
+      <script>
+        // inline photos open towards whichever side of the screen has room
+        document.querySelectorAll('.i').forEach((el) => {
+          el.addEventListener('mouseenter', () => {
+            const r = el.getBoundingClientRect();
+            el.classList.toggle('up', r.top > innerHeight / 2);
+            el.classList.toggle('left', r.left > innerWidth / 2);
+          });
+        });
+      </script>
     </footer>
   </body>
 </html>

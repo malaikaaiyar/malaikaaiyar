@@ -59,9 +59,9 @@ pre { white-space: pre-wrap; border-left: var(--line); padding-left: 10px; }
 .i .sm { height: 1em; display: block; }
 .i .big { display: none; position: absolute; top: -6px; left: 0; height: 300px; max-width: none; width: auto; border: 1px solid var(--ink); z-index: 20; }
 .i:hover .big { display: block; }
-.c-notes .i .big { left: auto; right: 0; }
-/* in the table, open upwards so the page never grows under the cursor */
-.ledger .i .big { top: auto; bottom: -6px; }
+/* direction is set on hover by a script in Ledger.astro: up in the lower half of the screen, leftwards near the right edge */
+.i.up .big { top: auto; bottom: -6px; }
+.i.left .big { left: auto; right: 0; }
 
 /* ---- homepage ---- */
 .intro { display: flex; flex-wrap: wrap; border-bottom: var(--line); }
