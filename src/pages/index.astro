@@ -1,7 +1,7 @@
 ---
 import Ledger from '../layouts/Ledger.astro';
 import { getEntries, monthsBetween, monthLabel, nowMonth } from '../lib/entries';
-import { making, notes, friends, glossary, nowBanner, ARENA_CHANNEL } from '../data/site';
+import { making, notes, friends, glossary, nowBanner, ARENA_CHANNEL, ARENA_URL } from '../data/site';
 import { getArena } from '../lib/arena';
 
 const entries = await getEntries();
@@ -101,7 +101,7 @@ const isExternal = (href: string) => /^https?:/.test(href);
 
   {arena.length > 0 && (
     <>
-      <h2 class="rule"><i>elsewhere —</i> from <a href={`https://www.are.na/channel/${ARENA_CHANNEL}`}>are.na</a></h2>
+      <h2 class="rule"><i>elsewhere —</i> from <a href={ARENA_URL}>are.na</a></h2>
       <div class="elsewhere">
         {arena.map((b) => (
           <a href={b.href} class:list={['card', { 'no-img': !b.img }]}>

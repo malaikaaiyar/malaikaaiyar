@@ -20,8 +20,7 @@ export const making: Photo[] = [
   { month: '2025-07', src: '/thumbs/lino1.webp', alt: 'Black linocut of a garden behind an Oxford building', caption: 'linocut' },
   { month: '2025-07', src: '/thumbs/DSCF6929.webp', alt: 'Friends crowded into a boat', caption: 'summer in london' },
   { month: '2026-02', caption: 'pocket melody, on oxide radio ↗', href: 'https://www.mixcloud.com/oxideradio_live/pocket-melody-3-26-february-2026/' },
-  // TODO: which month was Folly made?
-  // { month: 'YYYY-MM', src: '/thumbs/folly2.webp', alt: 'Reading an issue of Folly', caption: 'folly ↗', href: 'https://www.follymagazine.org/' },
+  { month: '2026-02', src: '/thumbs/folly2.webp', alt: 'Reading an issue of Folly', caption: 'folly ↗', href: 'https://www.follymagazine.org/' },
   { month: '2025-04', src: '/thumbs/_DSC0902.webp', alt: 'A crowded room at an Ensemble event', caption: 'ensemble', href: 'https://ensemble.rodeo' },
 ];
 
@@ -36,7 +35,8 @@ export const notes: { month: string; text: string; href?: string }[] = [
 
 // "elsewhere" is an are.na channel, pulled at build time.
 // Put the channel's slug here (the last part of its are.na URL). Empty = section hidden.
-export const ARENA_CHANNEL = '';
+export const ARENA_CHANNEL = 'elsewhere-msu8c1se7fq';
+export const ARENA_URL = 'https://www.are.na/malaika-aiyar/elsewhere-msu8c1se7fq';
 
 // The box next to the bio. Plain text or a little HTML.
 export const nowBanner = 'graduated, moved to a new city, started a new job, and figuring it all out again.';
