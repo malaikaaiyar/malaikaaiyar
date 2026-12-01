@@ -4,9 +4,11 @@ import { getEntries } from '../lib/entries';
 import LedgerTable from '../components/LedgerTable.astro';
 import { thumb, making, notes, friends, nowBanner, ARENA_CHANNEL, ARENA_URL } from '../data/site';
 import { getArena } from '../lib/arena';
+import { favicon } from '../lib/favicons';
 
 const entries = await getEntries();
 const arena = await getArena(ARENA_CHANNEL);
+const neighbours = await Promise.all(friends.map(async (f) => ({ ...f, icon: f.icon ?? (await favicon(f.href)) })));
 const ticker = entries.slice(0, 3);
 ---
 <Ledger ticker={ticker}>
@@ -37,6 +39,6 @@ const ticker = entries.slice(0, 3);
     </>
   )}
 
-  <p class="rule"><i>neighbours —</i> {friends.map((f, i) => <>{i > 0 && ' · '}<a href={f.href} class="fav"><img src={`https://www.google.com/s2/favicons?sz=64&domain=${new URL(f.href).hostname}`} alt="" loading="lazy" />{f.name}</a></>)}</p>
+  <p class="rule neighbours"><i>neighbours —</i> {neighbours.map((f) => <a href={f.href} class="fav" title={f.name}><img src={f.icon} alt={f.name} loading="lazy" /></a>)}</p>
 
 </Ledger>

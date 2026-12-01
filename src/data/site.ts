@@ -57,19 +57,20 @@ export const nowBanner = 'graduated, moved to a new city, started a new job, and
 // Shown in the bottom bar with a live clock.
 export const here = { city: 'San Francisco', timeZone: 'America/Los_Angeles' };
 
-export const friends: { name: string; href: string }[] = [
-  ['jasminexli.com', 'https://jasminexli.com'],
-  ['lydia.ml', 'https://lydia.ml'],
-  ['jason.ml', 'https://jason.ml'],
-  ['marsh.blue', 'https://marsh.blue'],
-  ['sunkht.xyz', 'https://sunkht.xyz'],
-  ['helenatran.com', 'https://helenatran.com'],
-  ['mkodama.org', 'https://mkodama.org'],
-  ['ericyrhuang.com', 'https://ericyrhuang.com'],
-  ['nevedhaa.com', 'https://nevedhaa.com'],
-  ['agniv.me', 'https://agniv.me'],
-  ['fayewrites', 'https://fayewrites.substack.com'],
-].map(([name, href]) => ({ name, href }));
+// Neighbours, shown as their favicons. `icon` overrides the one found on their site.
+export const friends: { name: string; href: string; icon?: string }[] = [
+  { name: 'Jasmine', href: 'https://jasminexli.com' },
+  { name: 'Lydia', href: 'https://lydianottingham.substack.com', icon: 'https://substackcdn.com/image/fetch/$s_!1Gr1!,w_80,h_80,c_fill,f_webp,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F6ab91260-29d0-4b0c-8b0f-0f3959283036_574x574.png' },
+  { name: 'Jason', href: 'https://jason.ml' },
+  { name: 'Nick', href: 'https://marsh.blue' },
+  { name: 'Helena', href: 'https://helenatran.com' },
+  { name: 'Miles', href: 'https://mkodama.org' },
+  { name: 'Eric', href: 'https://ericyrhuang.com' },
+  // her site draws its ':)' favicon with JavaScript, so it's redrawn here
+  { name: 'Nevedhaa', href: 'https://nevedhaa.com', icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext x='32' y='38' font-family='sans-serif' font-weight='bold' font-size='52' text-anchor='middle' dominant-baseline='middle'%3E:)%3C/text%3E%3C/svg%3E" },
+  { name: 'Agniv', href: 'https://agniv.me' },
+  { name: 'Faye', href: 'https://fayewrites.substack.com', icon: 'https://substackcdn.com/image/fetch/$s_!r9jn!,w_176,h_176,c_fill,f_webp,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9e2552a8-49f5-4fad-8f52-f6603b67e6fb_3024x3024.jpeg' },
+];
 
 export const listening = {
   label: 'Harriet Brown, NTS, 15 May 2026',
