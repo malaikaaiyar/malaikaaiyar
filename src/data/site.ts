@@ -70,6 +70,11 @@ export const friends: { name: string; href: string; icon?: string }[] = [
   { name: 'Nevedhaa', href: 'https://nevedhaa.com', icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext x='32' y='38' font-family='sans-serif' font-weight='bold' font-size='52' text-anchor='middle' dominant-baseline='middle'%3E:)%3C/text%3E%3C/svg%3E" },
   { name: 'Agniv', href: 'https://agniv.me' },
   { name: 'Faye', href: 'https://fayewrites.substack.com', icon: 'https://substackcdn.com/image/fetch/$s_!r9jn!,w_176,h_176,c_fill,f_webp,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F9e2552a8-49f5-4fad-8f52-f6603b67e6fb_3024x3024.jpeg' },
+  { name: 'Skye', href: 'https://skrambles.com' },
+  // no favicon on her site; an italic 'a' in the spirit of it
+  { name: 'Ananya', href: 'https://ananya.ink', icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext x='32' y='34' font-family='Playfair Display, Georgia, serif' font-style='italic' font-size='60' text-anchor='middle' dominant-baseline='middle'%3Ea%3C/text%3E%3C/svg%3E" },
+  { name: 'Luke', href: 'https://ll12378400.substack.com', icon: 'https://substackcdn.com/image/fetch/$s_!7FPR!,w_80,h_80,c_fill,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F158dd7de-e0a0-4c2c-9b21-2dbe089e79ef_2252x4000.jpeg' },
+  { name: 'Kenneth', href: 'https://sunken.fyi' },
 ];
 
 export const listening = {
