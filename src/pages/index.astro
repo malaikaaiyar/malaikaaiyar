@@ -74,20 +74,12 @@ const isExternal = (href: string) => /^https?:/.test(href);
               ))}
             </td>
             <td data-label={r.photos.length ? 'making' : undefined} class="c-making">
-              {r.photos.length > 0 && (
-                <div class="photos">
-                  {r.photos.map((p) => (
-                    p.src ? (
-                      <figure>
-                        {p.href ? <a href={p.href}><img src={p.src} alt={p.alt ?? ''} loading="lazy" /></a> : <img src={p.src} alt={p.alt ?? ''} loading="lazy" />}
-                        <figcaption><i>{p.caption}</i></figcaption>
-                      </figure>
-                    ) : (
-                      <p class="link-only">{p.href ? <a href={p.href}>{p.caption}</a> : p.caption}</p>
-                    )
-                  ))}
-                </div>
-              )}
+              {r.photos.map((p) => (
+                <p>
+                  {p.src && <><img class="i" src={p.src} alt={p.alt ?? ''} />{' '}</>}
+                  {p.href ? <a href={p.href}>{p.caption}</a> : <i>{p.caption}</i>}
+                </p>
+              ))}
             </td>
             <td data-label={r.notes.length || r.here ? 'notes' : undefined} class="c-notes">
               {r.here && <p>you are here.</p>}
