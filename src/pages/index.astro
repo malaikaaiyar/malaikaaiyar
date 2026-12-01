@@ -1,12 +1,117 @@
 ---
-import BaseLayout from '../components/BaseLayout.astro';
-import Nav from '../components/Nav.astro';
-import Info from '../components/main/Info.astro';
+import Ledger from '../layouts/Ledger.astro';
+import { getEntries, monthsBetween, monthLabel, nowMonth } from '../lib/entries';
+import { making, notes, elsewhere, friends, glossary } from '../data/site';
+
+const entries = await getEntries();
+const current = nowMonth();
+const allMonths = [...entries.map((e) => e.month), ...making.map((p) => p.month), ...notes.map((n) => n.month)];
+const earliest = allMonths.sort()[0] ?? current;
+
+type Row =
+  | { kind: 'month'; month: string; label: string; writing: typeof entries; photos: typeof making; notes: typeof notes; here: boolean }
+  | { kind: 'quiet'; label: string };
+
+// One row per month that has something in it; runs of empty months fold into one "quiet." row.
+const rows: Row[] = [];
+let gap: string[] = [];
+const flush = () => {
+  if (!gap.length) return;
+  const label = gap.length === 1 ? monthLabel(gap[0])
+    : gap[0].slice(0, 4) === gap.at(-1)!.slice(0, 4)
+      ? `${monthLabel(gap.at(-1)!).split(' ')[0]}–${monthLabel(gap[0])}`
+      : `${monthLabel(gap.at(-1)!)} – ${monthLabel(gap[0])}`;
+  rows.push({ kind: 'quiet', label });
+  gap = [];
+};
+for (const m of monthsBetween(current, earliest)) {
+  const writing = entries.filter((e) => e.month === m);
+  const photos = making.filter((p) => p.month === m);
+  const ns = notes.filter((n) => n.month === m);
+  const here = m === current;
+  if (!here && !writing.length && !photos.length && !ns.length) { gap.push(m); continue; }
+  flush();
+  rows.push({ kind: 'month', month: m, label: monthLabel(m), writing, photos, notes: ns, here });
+}
+flush();
+
+const latestNote = [...notes].sort((a, b) => b.month.localeCompare(a.month))[0];
+const ticker = entries.slice(0, 3);
+const isExternal = (href: string) => /^https?:/.test(href);
 ---
+<Ledger ticker={ticker}>
+  <section class="intro">
+    <p class="bio">
+      Hey, I'm Malaika. I work on <a href="https://www.databricks.com/product/lakewatch">Lakewatch</a> at <mark>Databricks</mark>, building a blue-team security platform for the agentic era.
+      Before this I studied computer science at Oxford, did research with the <a href="https://torrvision.com/">Torr Vision Group</a> on AI for biology, and was a software engineer at <a href="https://granola.so">Granola</a> and <a href="https://standard.ai">Standard AI</a>.
+      I ran <a href="https://orchard.day">orchard.day</a> <img class="i" src="/thumbs/_DSC0355.webp" alt="An Oxford street" /> and <a href="https://ensemble.rodeo">ensemble.rodeo</a> <img class="i" src="/thumbs/_DSC0902.webp" alt="A crowded Ensemble event" />, communities of 500+ makers in the UK.
+      I love printmaking <img class="i" src="/thumbs/lino1.webp" alt="A linocut of a garden" /> and <a href="/posts/pottery">pottery</a> <img class="i" src="/thumbs/final1.webp" alt="Two glazed bowls" />, hosting, and spiritual jazz.
+      San Francisco, after eight years in England. <a href="/about">more →</a>
+    </p>
+    {latestNote && (
+      <p class="now"><i>now, {monthLabel(latestNote.month)} —</i> {latestNote.text} <a href="/now">→</a></p>
+    )}
+  </section>
 
-<html lang="en">
-		<BaseLayout container={false} index={true}>
-			<Info />
-		</BaseLayout>
+  <div class="table-wrap">
+    <table class="ledger">
+      <thead>
+        <tr><th class="c-when"><i>when</i></th><th><i>writing</i></th><th class="c-making"><i>making</i></th><th class="c-notes"><i>notes</i></th></tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => r.kind === 'quiet' ? (
+          <tr class="quiet"><td class="c-when">{r.label}</td><td colspan="3"><i>quiet.</i></td></tr>
+        ) : (
+          <tr class={r.here ? 'here' : undefined} id={r.month}>
+            <td class="c-when">{r.label}</td>
+            <td data-label={r.writing.length ? 'writing' : undefined}>
+              {r.writing.map((e) => (
+                <p>
+                  ({e.n}) <a href={e.href}>{e.title}</a>{' '}
+                  {e.tags.map((t) => <><span class="tag">[{t}]</span>{' '}</>)}
+                  {e.substack && <span class="tag">[substack ↗]</span>}
+                  {e.description && <i class="desc"> — {e.description}</i>}
+                </p>
+              ))}
+            </td>
+            <td data-label={r.photos.length ? 'making' : undefined} class="c-making">
+              {r.photos.length > 0 && (
+                <div class="photos">
+                  {r.photos.map((p) => (
+                    <figure>
+                      {p.href ? <a href={p.href}><img src={p.src} alt={p.alt} loading="lazy" /></a> : <img src={p.src} alt={p.alt} loading="lazy" />}
+                      <figcaption><i>{p.caption}</i></figcaption>
+                    </figure>
+                  ))}
+                </div>
+              )}
+            </td>
+            <td data-label={r.notes.length || r.here ? 'notes' : undefined} class="c-notes">
+              {r.here && <p>you are here.</p>}
+              {r.notes.map((n) => <p>{n.text} {n.href && <a href={n.href}>→</a>}</p>)}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
 
-</html>
+  <h2 class="rule"><i>elsewhere —</i> things worth leaving this page for.</h2>
+  <div class="elsewhere">
+    {elsewhere.map((x) => (
+      <a href={x.href} class:list={['card', { 'no-img': !x.img }]}>
+        {x.img && <img src={x.img} alt={x.alt ?? ''} loading="lazy" />}
+        <span><u>{x.title}</u> → {x.note}</span>
+      </a>
+    ))}
+  </div>
+
+  <p class="rule"><i>neighbours —</i> {friends.map((f, i) => <>{i > 0 && ' · '}<a href={f.href}>{f.name}</a></>)}</p>
+
+  <div class="glossary">
+    <p><mark>glossary</mark></p>
+    {glossary.map((g) => (
+      <p><i>{g.term}</i> — {g.text} {g.href && <a href={g.href}>{isExternal(g.href) ? '↗' : '→'}</a>}</p>
+    ))}
+  </div>
+</Ledger>

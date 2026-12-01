@@ -5,6 +5,9 @@
 name: Deploy Astro site to Pages
 
 on:
+  # Rebuild daily so new Substack posts show up
+  schedule:
+    - cron: "17 14 * * *"
   # Runs on pushes targeting the default branch
   push:
     branches: ["v4"]
