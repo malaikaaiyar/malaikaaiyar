@@ -2,13 +2,12 @@
 import Ledger from '../layouts/Ledger.astro';
 import { getEntries } from '../lib/entries';
 import LedgerTable from '../components/LedgerTable.astro';
-import { thumb, making, notes, friends, glossary, nowBanner, ARENA_CHANNEL, ARENA_URL } from '../data/site';
+import { thumb, making, notes, friends, nowBanner, ARENA_CHANNEL, ARENA_URL } from '../data/site';
 import { getArena } from '../lib/arena';
 
 const entries = await getEntries();
 const arena = await getArena(ARENA_CHANNEL);
 const ticker = entries.slice(0, 3);
-const isExternal = (href: string) => /^https?:/.test(href);
 ---
 <Ledger ticker={ticker}>
   <section class="intro">
@@ -38,12 +37,6 @@ const isExternal = (href: string) => /^https?:/.test(href);
     </>
   )}
 
-  <p class="rule"><i>neighbours —</i> {friends.map((f, i) => <>{i > 0 && ' · '}<a href={f.href}>{f.name}</a></>)}</p>
+  <p class="rule"><i>neighbours —</i> {friends.map((f, i) => <>{i > 0 && ' · '}<a href={f.href} class="fav"><img src={`https://www.google.com/s2/favicons?sz=64&domain=${new URL(f.href).hostname}`} alt="" loading="lazy" />{f.name}</a></>)}</p>
 
-  <div class="glossary">
-    <p><mark>glossary</mark></p>
-    {glossary.map((g) => (
-      <p><i>{g.term}</i> — {g.text} {g.href && <a href={g.href}>{isExternal(g.href) ? '↗' : '→'}</a>}</p>
-    ))}
-  </div>
 </Ledger>

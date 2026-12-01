@@ -71,13 +71,6 @@ export const friends: { name: string; href: string }[] = [
   ['fayewrites', 'https://fayewrites.substack.com'],
 ].map(([name, href]) => ({ name, href }));
 
-export const glossary: { term: string; text: string; href?: string }[] = [
-  { term: 'lakewatch', text: 'the day job. security for the agentic era.', href: 'https://www.databricks.com/product/lakewatch' },
-  { term: 'orchard', text: 'weekly co-working sessions for makers in oxford.', href: 'https://orchard.day' },
-  { term: 'ensemble', text: 'a gathering of makers in the uk.', href: 'https://ensemble.rodeo' },
-  { term: 'trimming', text: 'see pottery logs.', href: '/posts/pottery' },
-];
-
 export const listening = {
   label: 'Harriet Brown, NTS, 15 May 2026',
   href: 'https://www.nts.live/shows/harriet-brown/episodes/harriet-brown-15th-may-2026',

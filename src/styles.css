@@ -93,8 +93,8 @@ pre { white-space: pre-wrap; border-left: var(--line); padding-left: 10px; }
 .elsewhere { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); border-bottom: var(--line); }
 .elsewhere .card { display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; padding: 10px; border-right: var(--line); text-decoration: none; min-height: 80px; }
 .elsewhere .card img { width: 100%; height: 160px; object-fit: cover; display: block; }
-.glossary { padding: 10px 10px 24px; columns: 3 260px; column-gap: 24px; column-rule: var(--line); }
-.glossary p { break-inside: avoid; margin-bottom: 8px; }
+.fav img { height: 1em; width: 1em; vertical-align: -2px; margin-right: 4px; }
+.fav:hover img { background: var(--paper); }
 
 /* phones: still a table. "when" stays a narrow left column,
    writing / making / notes stack in the right one, no labels. */
@@ -115,7 +115,6 @@ pre { white-space: pre-wrap; border-left: var(--line); padding-left: 10px; }
   .i .big { display: none !important; }
   .bottom .push { display: none; }
   .bottom { white-space: nowrap; overflow: hidden; }
-  .glossary { columns: 1; }
 }
 
 /* ---- every other page: one readable column ---- */
