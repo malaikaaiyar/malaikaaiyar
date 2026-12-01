@@ -53,9 +53,12 @@ pre { white-space: pre-wrap; border-left: var(--line); padding-left: 10px; }
 @keyframes ticker { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
 
-/* inline images: one line tall, grow on hover */
-.i { height: 1em; vertical-align: -1px; position: relative; }
-.i:hover { transform: scale(12); transform-origin: left center; z-index: 9; box-shadow: 0 0 0 .05px var(--ink); }
+/* inline images: one line tall; hovering opens a bigger copy, no animation */
+.i { position: relative; display: inline-block; vertical-align: -2px; }
+.i .sm { height: 1em; display: block; }
+.i .big { display: none; position: absolute; top: -6px; left: 0; height: 300px; max-width: none; width: auto; border: 1px solid var(--ink); z-index: 20; }
+.i:hover .big { display: block; }
+.c-notes .i .big { left: auto; right: 0; }
 
 /* ---- homepage ---- */
 .intro { display: flex; flex-wrap: wrap; border-bottom: var(--line); }
@@ -69,8 +72,11 @@ pre { white-space: pre-wrap; border-left: var(--line); padding-left: 10px; }
 .ledger thead th { position: sticky; top: 0; background: var(--paper); z-index: 2; }
 .ledger td p + p { margin-top: 8px; }
 .c-when { width: 120px; white-space: nowrap; }
-.c-making { width: 26%; }
-.c-notes { width: 20%; }
+.c-making { width: 20%; }
+.c-notes { width: 34%; }
+.note > * + * { margin-top: 6px; }
+.note + .note { margin-top: 12px; }
+.note blockquote { border-left: var(--line); padding-left: 8px; font-style: italic; }
 .ledger tr.here { background: var(--mark); }
 .ledger tr.quiet td { color: var(--mute); }
 .ledger tr:target { outline: 2px solid var(--new); outline-offset: -2px; }
@@ -104,8 +110,8 @@ pre { white-space: pre-wrap; border-left: var(--line); padding-left: 10px; }
   .ledger td.c-when + td.c-making, .ledger td.c-when + td.c-notes { padding-top: 6px; }
   .photos { flex-wrap: nowrap; overflow-x: auto; }
   .photos img { height: 110px; }
-  .i { height: 1.3em; vertical-align: -4px; }
-  .i:hover { transform: none; }
+  .i .sm { height: 1.3em; }
+  .i .big { display: none !important; }
   .bottom .push { display: none; }
   .bottom { white-space: nowrap; overflow: hidden; }
   .glossary { columns: 1; }

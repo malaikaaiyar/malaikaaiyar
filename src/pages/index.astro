@@ -1,7 +1,7 @@
 ---
 import Ledger from '../layouts/Ledger.astro';
 import { getEntries, monthsBetween, monthLabel, nowMonth } from '../lib/entries';
-import { making, notes, friends, glossary, nowBanner, ARENA_CHANNEL, ARENA_URL } from '../data/site';
+import { thumb, making, notes, friends, glossary, nowBanner, ARENA_CHANNEL, ARENA_URL } from '../data/site';
 import { getArena } from '../lib/arena';
 
 const entries = await getEntries();
@@ -45,8 +45,8 @@ const isExternal = (href: string) => /^https?:/.test(href);
     <p class="bio">
       Hey, I'm Malaika. I work on <a href="https://www.databricks.com/product/lakewatch">Lakewatch</a> at <mark>Databricks</mark>, building a blue-team security platform for the agentic era.
       Before this I studied computer science at Oxford, did research with the <a href="https://torrvision.com/">Torr Vision Group</a> on AI for biology, and was a software engineer at <a href="https://granola.so">Granola</a> and <a href="https://standard.ai">Standard AI</a>.
-      I ran <a href="https://orchard.day">orchard.day</a> <img class="i" src="/thumbs/_DSC0355.webp" alt="An Oxford street" /> and <a href="https://ensemble.rodeo">ensemble.rodeo</a> <img class="i" src="/thumbs/_DSC0902.webp" alt="A crowded Ensemble event" />, communities of 500+ makers in the UK.
-      I love printmaking <img class="i" src="/thumbs/lino1.webp" alt="A linocut of a garden" /> and <a href="/posts/pottery">pottery</a> <img class="i" src="/thumbs/final1.webp" alt="Two glazed bowls" />, hosting, and spiritual jazz.
+      I ran <a href="https://orchard.day">orchard.day</a> <Fragment set:html={thumb('/thumbs/_DSC0355.webp', 'An Oxford street')} /> and <a href="https://ensemble.rodeo">ensemble.rodeo</a> <Fragment set:html={thumb('/thumbs/_DSC0902.webp', 'A crowded Ensemble event')} />, communities of 500+ makers in the UK.
+      I love printmaking <Fragment set:html={thumb('/thumbs/lino1.webp', 'A linocut of a garden')} /> and <a href="/posts/pottery">pottery</a> <Fragment set:html={thumb('/thumbs/final1.webp', 'Two glazed bowls')} />, hosting, and spiritual jazz.
       San Francisco, after eight years in England. <a href="/about">more →</a>
     </p>
     <p class="now"><i>now —</i> <Fragment set:html={nowBanner} /></p>
@@ -76,14 +76,14 @@ const isExternal = (href: string) => /^https?:/.test(href);
             <td data-label={r.photos.length ? 'making' : undefined} class="c-making">
               {r.photos.map((p) => (
                 <p>
-                  {p.src && <><img class="i" src={p.src} alt={p.alt ?? ''} />{' '}</>}
+                  {p.src && <><Fragment set:html={thumb(p.src, p.alt)} />{' '}</>}
                   {p.href ? <a href={p.href}>{p.caption}</a> : <i>{p.caption}</i>}
                 </p>
               ))}
             </td>
             <td data-label={r.notes.length || r.here ? 'notes' : undefined} class="c-notes">
               {r.here && <p>you are here.</p>}
-              {r.notes.map((n) => <p>{n.text} {n.href && <a href={n.href}>→</a>}</p>)}
+              {r.notes.map((n) => <div class="note"><p><i>{n.date}</i></p><Fragment set:html={n.html} /></div>)}
             </td>
           </tr>
         ))}
