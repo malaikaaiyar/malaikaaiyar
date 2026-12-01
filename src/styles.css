@@ -82,18 +82,26 @@ pre { white-space: pre-wrap; border-left: var(--line); padding-left: 10px; }
 .glossary { padding: 10px 10px 24px; columns: 3 260px; column-gap: 24px; column-rule: var(--line); }
 .glossary p { break-inside: avoid; margin-bottom: 8px; }
 
-/* phones: the table becomes a stack, one month at a time */
+/* phones: still a table. "when" stays a narrow left column,
+   writing / making / notes stack in the right one, no labels. */
 @media (max-width: 700px) {
   .intro .bio { border-right: 0; border-bottom: var(--line); }
   .ledger thead { display: none; }
-  .ledger, .ledger tbody, .ledger tr, .ledger td { display: block; width: auto; }
-  .ledger td { border-right: 0; border-bottom: 0; padding: 4px 10px; }
+  .ledger, .ledger tbody { display: block; }
+  .ledger tr { display: grid; grid-template-columns: 64px minmax(0, 1fr); border-bottom: var(--line); }
+  .ledger td { display: block; width: auto; border: 0; padding: 6px 8px; }
+  .ledger td.c-when { grid-row: 1 / span 3; border-right: var(--line); white-space: normal; }
+  .ledger td:not(.c-when) { grid-column: 2; }
   .ledger td:not([data-label]):not(.c-when):not([colspan]) { display: none; }
-  .ledger tr { border-bottom: var(--line); padding: 4px 0 8px; }
-  .ledger td.c-when { font-style: italic; }
-  .ledger tr.quiet td { display: inline-block; }
-  .ledger td[data-label]:not(:empty)::before { content: attr(data-label) ' — '; font-style: italic; color: var(--mute); }
-  .photos img { height: 120px; }
+  .ledger td.c-making, .ledger td.c-notes { padding-top: 0; }
+  .ledger td.c-when + td.c-making, .ledger td.c-when + td.c-notes { padding-top: 6px; }
+  .photos { flex-wrap: nowrap; overflow-x: auto; }
+  .photos img { height: 110px; }
+  .i { height: 1.3em; vertical-align: -4px; }
+  .i:hover { transform: none; }
+  .bottom .push { display: none; }
+  .bottom { white-space: nowrap; overflow: hidden; }
+  .glossary { columns: 1; }
 }
 
 /* ---- every other page: one readable column ---- */
