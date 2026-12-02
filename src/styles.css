@@ -69,10 +69,10 @@ pre { white-space: pre-wrap; border-left: var(--line); padding-left: 10px; }
 .intro .now { flex: 1 1 240px; padding: 10px; }
 
 .table-wrap { width: 100%; }
-.ledger { border-collapse: collapse; width: 100%; font-size: 16px; }
+.ledger { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 16px; }
 .ledger th, .ledger td { border-bottom: var(--line); border-right: var(--line); padding: 6px 10px; vertical-align: top; text-align: left; font-weight: normal; }
 .ledger th:last-child, .ledger td:last-child { border-right: 0; }
-.ledger thead th { position: sticky; top: var(--bar-h); background: var(--paper); z-index: 2; box-shadow: inset 0 -1px 0 var(--ink); border-bottom: 0; }
+.ledger thead th { position: sticky; top: var(--bar-h); background: var(--paper); z-index: 2; }
 .ledger td p + p { margin-top: 8px; }
 .c-when { width: 120px; white-space: nowrap; }
 .c-making { width: 20%; }
