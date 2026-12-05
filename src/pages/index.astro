@@ -1,12 +1,44 @@
 ---
-import BaseLayout from '../components/BaseLayout.astro';
-import Nav from '../components/Nav.astro';
-import Info from '../components/main/Info.astro';
+import Ledger from '../layouts/Ledger.astro';
+import { getEntries } from '../lib/entries';
+import LedgerTable from '../components/LedgerTable.astro';
+import { thumb, making, notes, friends, nowBanner, ARENA_CHANNEL, ARENA_URL } from '../data/site';
+import { getArena } from '../lib/arena';
+import { favicon } from '../lib/favicons';
+
+const entries = await getEntries();
+const arena = await getArena(ARENA_CHANNEL);
+const neighbours = await Promise.all(friends.map(async (f) => ({ ...f, icon: f.icon ?? (await favicon(f.href)) })));
+const ticker = entries.slice(0, 3);
 ---
+<Ledger ticker={ticker}>
+  <section class="intro">
+    <p class="bio">
+      Hey, I'm Malaika. I work on <a href="https://www.databricks.com/product/lakewatch">Lakewatch</a> at <mark>Databricks</mark>, building a blue-team security platform for the agentic era.
+      Before this I studied computer science at Oxford, did research with the <a href="https://torrvision.com/">Torr Vision Group</a> on AI for biology, and was a software engineer at <a href="https://granola.so">Granola</a> and <a href="https://standard.ai">Standard AI</a>.
+      I ran <a href="https://orchard.day">orchard.day</a> <Fragment set:html={thumb('/thumbs/_DSC0355.webp', 'An Oxford street')} /> and <a href="https://ensemble.rodeo">ensemble.rodeo</a> <Fragment set:html={thumb('/thumbs/_DSC0902.webp', 'A crowded Ensemble event')} />, communities of 500+ makers in the UK.
+      I love printmaking <Fragment set:html={thumb('/thumbs/lino1.webp', 'A linocut of a garden')} /> and <a href="/posts/pottery">pottery</a> <Fragment set:html={thumb('/thumbs/final1.webp', 'Two glazed bowls')} />, hosting, and spiritual jazz.
+      San Francisco, after eight years in England. <a href="/about">more →</a>
+    </p>
+    <p class="now"><i>now —</i> <Fragment set:html={nowBanner} /></p>
+  </section>
 
-<html lang="en">
-		<BaseLayout container={false} index={true}>
-			<Info />
-		</BaseLayout>
+  <LedgerTable limit={6} />
 
-</html>
+  {arena.length > 0 && (
+    <>
+      <h2 class="rule"><i>elsewhere —</i> from <a href={ARENA_URL}>are.na</a></h2>
+      <div class="elsewhere">
+        {arena.map((b) => (
+          <a href={b.href} class:list={['card', { 'no-img': !b.img }]}>
+            {b.img && <img src={b.img} alt={b.title} loading="lazy" />}
+            <span>{b.title}</span>
+          </a>
+        ))}
+      </div>
+    </>
+  )}
+
+  <p class="rule neighbours"><i>neighbours —</i> {neighbours.map((f) => <a href={f.href} class="fav" title={f.name}><img src={f.icon} alt={f.name} loading="lazy" /></a>)}</p>
+
+</Ledger>

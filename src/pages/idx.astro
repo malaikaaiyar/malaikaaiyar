@@ -1,6 +1,8 @@
 ---
-import BaseLayout from '../components/BaseLayout.astro';
-import Index from '../components/main/Index.astro'
+// The whole ledger, every month back to the first post.
+import Ledger from '../layouts/Ledger.astro';
+import LedgerTable from '../components/LedgerTable.astro';
 ---
-
-<BaseLayout container={true}><Index></Index></BaseLayout>
+<Ledger title="Index">
+  <LedgerTable />
+</Ledger>

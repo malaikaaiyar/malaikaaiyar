@@ -1,0 +1,70 @@
+---
+// The frame every page sits in: top bar, optional ticker, bottom bar.
+import '../styles.css';
+import { listening, SUBSTACK, EMAIL, here } from '../data/site';
+
+interface Props { title?: string; ticker?: { n: number; title: string; href: string; substack: boolean }[] }
+const { title, ticker = [] } = Astro.props;
+const pageTitle = title ? `${title} | Malaika Aiyar` : 'Malaika Aiyar';
+const path = Astro.url.pathname;
+const nav = [['index', '/idx'], ['about', '/about']];
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon-light.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Malaika on Substack" href={`${SUBSTACK}/feed`} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="bar">
+      <a href="/" class="name"><mark>Malaika Aiyar</mark></a>
+      {nav.map(([label, href]) => (
+        <a href={href} aria-current={path === href || path === href + '/' ? 'page' : undefined}>{label}</a>
+      ))}
+      <span class="push"><a href={SUBSTACK}>substack</a> <a href={`${SUBSTACK}/feed`}>rss</a> <a href={EMAIL}>email</a></span>
+    </header>
+
+    {ticker.length > 0 && (
+      <div class="ticker" aria-label="new">
+        <div class="ticker-track">
+          {[0, 1].map((copy) => (
+            <span aria-hidden={copy === 1 ? 'true' : undefined}>
+              {ticker.map((e) => (
+                <>
+                  <span class="new">NEW NEW NEW</span> → ({e.n}) <a href={e.href}>{e.title}</a>{e.substack && ' [substack ↗]'} →{' '}
+                </>
+              ))}
+            </span>
+          ))}
+        </div>
+      </div>
+    )}
+
+    <main><slot /></main>
+
+    <footer class="bottom">
+      <span>♪ listening → <a href={listening.href}>{listening.label}</a></span>
+      <span class="push">{here.city} <span id="clock" data-tz={here.timeZone}></span></span>
+      <script>
+        const el = document.getElementById('clock');
+        const tick = () => { el.textContent = new Date().toLocaleTimeString('en-GB', { timeZone: el.dataset.tz, hour12: false }); };
+        tick(); setInterval(tick, 1000);
+      </script>
+      <script>
+        // inline photos open towards whichever side of the screen has room
+        document.querySelectorAll('.i').forEach((el) => {
+          el.addEventListener('mouseenter', () => {
+            const r = el.getBoundingClientRect();
+            el.classList.toggle('up', r.top > innerHeight / 2);
+            el.classList.toggle('left', r.left > innerWidth / 2);
+          });
+        });
+      </script>
+    </footer>
+  </body>
+</html>
